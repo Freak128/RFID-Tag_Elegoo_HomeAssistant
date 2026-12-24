@@ -1,0 +1,17 @@
+# Ansicht "RFID-Tag" - im Raw-Konfigurationseditor unter "views:" einfügen
+  - title: RFID-Tag
+    path: rfid-tag
+    icon: mdi:nfc-variant
+    type: sections
+    max_columns: 3
+    sections:
+      - type: grid
+        column_span: 3
+        cards:
+          - type: heading
+            heading: RFID-Tag
+            icon: mdi:nfc-variant
+          - type: custom:elegoo-rfid-card
+            grid_options:
+              columns: full
+              rows: auto
