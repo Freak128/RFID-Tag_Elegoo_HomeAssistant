@@ -24,3 +24,8 @@ Perform a hard refresh of your browser.
 In the target dashboard, select Edit → Three-dot menu → Raw configuration editor, and insert the contents of the YAML file as an additional entry under `views:`. Ensure the indentation matches the existing entries.
 
 If you only want the card without a dedicated tab, you can skip step 4 and instead select Add Card → Manual, using `type: custom:elegoo-rfid-card`.
+
+
+
+
+<img width="2982" height="765" alt="Elegoo RFID" src="https://github.com/user-attachments/assets/cf3cc596-e70c-4c65-ad08-9b88771889da" />
