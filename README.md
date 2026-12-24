@@ -12,6 +12,16 @@ Im Ziel-Dashboard Bearbeiten → Drei-Punkte-Menü → Raw-Konfigurationseditor 
 
 Willst du nur die Karte ohne eigenen Tab, reicht statt Schritt 4 Karte hinzufügen → Manuell mit type: custom:elegoo-rfid-card.
 
+Das NFC Tag beschreibe ich mit der IOS App von "Wakdev" namens "NFC Tools" herunterzuladen im IOS Appstore (freeware)
+Schritte
+
+1. In Home Assistant 3D-Druck → RFID-Tag am iPhone öffnen, Filament einstellen und Code kopieren tippen.
+2. In NFC Tools Andere → Erweiterte NFC-Befehle öffnen. Die Bezeichnung kann je nach Version leicht abweichen.
+3. Den kompletten Code ins Feld Daten einfügen. Er beginnt mit A2:10:36EEEEEE. Gibt es ein Feld für die I/O-Klasse, wähle NfcA bzw. Mifare Ultralight.
+4. Ausführen und den leeren NTAG213-Sticker an die obere Rückseite des iPhones halten, bis der Haken erscheint. Nicht vorher wegziehen.
+5. Zur Kontrolle Andere → Speicher lesen ausführen. Die Seiten 16 bis 24 (hex 10 bis 18) müssen mit „Speicherseiten anzeigen“ in Home Assistant übereinstimmen.
+6. Sticker auf die Spule kleben, wo bei Elegoo-Spulen das RFID-Logo sitzt, und am Canvas einlesen.
+
 
 
 Import
@@ -24,6 +34,14 @@ Perform a hard refresh of your browser.
 In the target dashboard, select Edit → Three-dot menu → Raw configuration editor, and insert the contents of the YAML file as an additional entry under `views:`. Ensure the indentation matches the existing entries.
 
 If you only want the card without a dedicated tab, you can skip step 4 and instead select Add Card → Manual, using `type: custom:elegoo-rfid-card`.
+
+
+1. In Home Assistant, go to 3D Printing → RFID Tag on your iPhone, select the filament type, and tap "Copy code."
+2. In the NFC Tools app, navigate to "Other" → "Advanced NFC commands." (The exact label may vary slightly depending on the version.)
+3. Paste the entire code into the "Data" field. It will begin with `A2:10:36EEEEEE`. If there is a field for "I/O class," select "NfcA" or "Mifare Ultralight."
+4. Execute the command and hold the blank NTAG213 sticker against the upper back of your iPhone until a checkmark appears. Do not move the sticker away before this happens.
+5. To verify, select "Other" → "Read memory." The data in pages 16 through 24 (hex 10 through 18) must match the information shown under "View memory pages" in Home Assistant.
+6. Affix the sticker to the filament spool—on Elegoo spools, this is where the RFID logo is located—and scan it using the Canvas interface.
 
 
 
