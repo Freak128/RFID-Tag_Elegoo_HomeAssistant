@@ -13,7 +13,8 @@ Im Ziel-Dashboard Bearbeiten → Drei-Punkte-Menü → Raw-Konfigurationseditor 
 Willst du nur die Karte ohne eigenen Tab, reicht statt Schritt 4 Karte hinzufügen → Manuell mit type: custom:elegoo-rfid-card.
 
 Das NFC Tag beschreibe ich mit der IOS App von "Wakdev" namens "NFC Tools" herunterzuladen im IOS Appstore (freeware)
-Schritte
+
+Schritte:
 
 1. In Home Assistant 3D-Druck → RFID-Tag am iPhone öffnen, Filament einstellen und Code kopieren tippen.
 2. In NFC Tools Andere → Erweiterte NFC-Befehle öffnen. Die Bezeichnung kann je nach Version leicht abweichen.
@@ -35,6 +36,9 @@ In the target dashboard, select Edit → Three-dot menu → Raw configuration ed
 
 If you only want the card without a dedicated tab, you can skip step 4 and instead select Add Card → Manual, using `type: custom:elegoo-rfid-card`.
 
+I write to the NFC tag using the iOS app "NFC Tools" by "Wakdev," which can be downloaded from the iOS App Store (freeware).
+
+Steps:
 
 1. In Home Assistant, go to 3D Printing → RFID Tag on your iPhone, select the filament type, and tap "Copy code."
 2. In the NFC Tools app, navigate to "Other" → "Advanced NFC commands." (The exact label may vary slightly depending on the version.)
