@@ -11,3 +11,16 @@ Browser hart neu laden.
 Im Ziel-Dashboard Bearbeiten → Drei-Punkte-Menü → Raw-Konfigurationseditor öffnen und den Inhalt der YAML-Datei als weiteren Eintrag unter views: einfügen. Die Einrückung muss zu den vorhandenen Einträgen passen.
 
 Willst du nur die Karte ohne eigenen Tab, reicht statt Schritt 4 Karte hinzufügen → Manuell mit type: custom:elegoo-rfid-card.
+
+
+
+Import
+
+Copy `elegoo-rfid-card.js` to `/config/www/` (e.g., using the File Editor or via Samba). If the `www` folder did not exist previously, restart Home Assistant.
+Settings → Dashboards → Three-dot menu → Resources → Add resource
+URL: `/local/elegoo-rfid-card.js?v=1`
+Type: JavaScript Module
+Perform a hard refresh of your browser.
+In the target dashboard, select Edit → Three-dot menu → Raw configuration editor, and insert the contents of the YAML file as an additional entry under `views:`. Ensure the indentation matches the existing entries.
+
+If you only want the card without a dedicated tab, you can skip step 4 and instead select Add Card → Manual, using `type: custom:elegoo-rfid-card`.
