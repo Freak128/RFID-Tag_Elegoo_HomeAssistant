@@ -51,3 +51,14 @@ Steps:
 
 
 <img width="2982" height="765" alt="Elegoo RFID" src="https://github.com/user-attachments/assets/cf3cc596-e70c-4c65-ad08-9b88771889da" />
+
+
+
+
+3D Dateien hinzugefügt zum drucken eines RFID Tag Gehäuse, zum einklipsen in die Elegoo Papprolle.
+
+3D files added for printing an RFID tag housing that clips into the Elegoo cardboard spool.
+
+<img width="2268" height="4032" alt="IMG_7837" src="https://github.com/user-attachments/assets/1503fc24-f282-416b-8daa-4dfa0f0fdf09" />
+<img width="2268" height="4032" alt="IMG_7838" src="https://github.com/user-attachments/assets/a3fdbf41-ad6a-4cf9-b1b5-2b9062041023" />
+
