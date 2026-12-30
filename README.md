@@ -13,7 +13,29 @@
 
 
 
-<ins> ***Importieren*** </ins>
+![Elegoo RFID Card](images/screenshot.png)
+
+<ins> ***Installation über den Marketplace*** </ins>
+
+1. In Home Assistant (ab 2026.11) **Einstellungen → Marketplace** öffnen, dort GitHub verbinden und dieses Repository per Link hinzufügen: `https://github.com/Freak128/RFID-Tag_Elegoo_HomeAssistant`, Typ **Dashboard**.
+2. Installieren und den Browser hart neu laden.
+3. Im Dashboard **Karte hinzufügen → Elegoo RFID** wählen oder manuell `type: custom:elegoo-rfid-card` eintragen. Für einen eigenen Tab siehe `rfid-tag-ansicht.yaml`.
+
+Wurde die Karte vorher von Hand eingetragen, die alte Ressource danach löschen, sonst ist sie doppelt geladen.
+
+Optional: `accent_entity` nennt einen Helfer, dessen Zustand einen Hex-Wert enthält (z. B. `Blau #3d8bff`). Die Karte übernimmt ihn als Akzentfarbe. Standard ist `input_select.p3d_farbschema`, ohne Helfer ist sie orange.
+
+<ins> ***Installation via the Marketplace*** </ins>
+
+1. In Home Assistant (2026.11 or later) open **Settings → Marketplace**, connect GitHub and add this repository by link, type **Dashboard**.
+2. Install it and hard-refresh your browser.
+3. Add the card **Elegoo RFID**, or manually with `type: custom:elegoo-rfid-card`.
+
+If you added the card by hand before, delete the old resource afterwards.
+
+<br/>
+
+<ins> ***Manuell importieren*** </ins>
 
 elegoo-rfid-card.js nach /config/www/ kopieren, z. B. mit dem File Editor oder über Samba. Gab es den Ordner www vorher nicht, Home Assistant danach neu starten.
 Einstellungen → Dashboards → Drei-Punkte-Menü → Ressourcen → Ressource hinzufügen
@@ -77,3 +99,11 @@ Steps:
 <img width="2268" height="4032" alt="IMG_7837" src="https://github.com/user-attachments/assets/1503fc24-f282-416b-8daa-4dfa0f0fdf09" />
 <img width="2268" height="4032" alt="IMG_7838" src="https://github.com/user-attachments/assets/a3fdbf41-ad6a-4cf9-b1b5-2b9062041023" />
 
+<br/>
+
+<ins> ***Hinweise / Notes*** </ins>
+
+- Das Tag-Format stammt aus ausgelesenen Originalspulen und Community-Projekten und ist nicht von Elegoo bestätigt. Zuerst einen einzelnen Sticker testen. / The tag format is based on community findings, not confirmed by Elegoo. Test a single sticker first.
+- Den Tag nicht sperren und kein Passwort setzen. / Do not lock the tag or set a password.
+- Quellen / Sources: [ELG-RFID](https://github.com/DnG-Crafts/ELG-RFID), [canvas-rfid-tool](https://github.com/cjtallman/canvas-rfid-tool), [centauri-carbon-2-community](https://github.com/Neme77/centauri-carbon-2-community), [3D Filament Profiles](https://3dfilamentprofiles.com/filaments/elegoo) (ABS, ASA, PC, PETG), weitere Farbdaten siehe [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)
+- Inoffizielles Projekt, nicht mit ELEGOO verbunden. / Unofficial project, not affiliated with ELEGOO.
