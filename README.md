@@ -13,7 +13,7 @@
 
 
 
-Import
+<ins> ***Importieren*** </ins>
 
 elegoo-rfid-card.js nach /config/www/ kopieren, z. B. mit dem File Editor oder über Samba. Gab es den Ordner www vorher nicht, Home Assistant danach neu starten.
 Einstellungen → Dashboards → Drei-Punkte-Menü → Ressourcen → Ressource hinzufügen
@@ -35,9 +35,11 @@ Schritte:
 5. Zur Kontrolle Andere → Speicher lesen ausführen. Die Seiten 16 bis 24 (hex 10 bis 18) müssen mit „Speicherseiten anzeigen“ in Home Assistant übereinstimmen.
 6. Sticker auf die Spule kleben, wo bei Elegoo-Spulen das RFID-Logo sitzt, und am Canvas einlesen.
 
+<br/>
+<br/>
+<br/>
 
-
-Import
+<ins> ***Import*** </ins>
 
 Copy `elegoo-rfid-card.js` to `/config/www/` (e.g., using the File Editor or via Samba). If the `www` folder did not exist previously, restart Home Assistant.
 Settings → Dashboards → Three-dot menu → Resources → Add resource
