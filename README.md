@@ -105,5 +105,5 @@ Steps:
 
 - Das Tag-Format stammt aus ausgelesenen Originalspulen und Community-Projekten und ist nicht von Elegoo bestätigt. Zuerst einen einzelnen Sticker testen. / The tag format is based on community findings, not confirmed by Elegoo. Test a single sticker first.
 - Den Tag nicht sperren und kein Passwort setzen. / Do not lock the tag or set a password.
-- Quellen / Sources: [ELG-RFID](https://github.com/DnG-Crafts/ELG-RFID), [canvas-rfid-tool](https://github.com/cjtallman/canvas-rfid-tool), [centauri-carbon-2-community](https://github.com/Neme77/centauri-carbon-2-community), [3D Filament Profiles](https://3dfilamentprofiles.com/filaments/elegoo) (ABS, ASA, PC, PETG), weitere Farbdaten siehe [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)
+- Quellen / Sources: [ELG-RFID](https://github.com/DnG-Crafts/ELG-RFID), [canvas-rfid-tool](https://github.com/cjtallman/canvas-rfid-tool), [centauri-carbon-2-community](https://github.com/Neme77/centauri-carbon-2-community), [3D Filament Profiles](https://3dfilamentprofiles.com/filaments/elegoo) (Teil der Farbwerte), weitere Farbdaten siehe [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)
 - Inoffizielles Projekt, nicht mit ELEGOO verbunden. / Unofficial project, not affiliated with ELEGOO.
