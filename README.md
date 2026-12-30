@@ -1,5 +1,17 @@
 # RFID-Tag_Elegoo_HomeAssistant
-Home Assistant tool to generating RFID Tags for Elegoo´s Canvas
+## Home Assistant tool to generating RFID Tags for Elegoo´s Canvas
+
+<br/>
+<br/>
+
+<ins> ### **Neue Version! Mehr Farben und Filamentvarianten zur auswahl. Herstellerauswahl (Elegoo; Generic)** </ins>
+
+<br/>
+<br/>
+<br/>
+<br/>
+
+
 
 Import
 
@@ -50,7 +62,8 @@ Steps:
 
 
 
-<img width="2982" height="765" alt="Elegoo RFID" src="https://github.com/user-attachments/assets/cf3cc596-e70c-4c65-ad08-9b88771889da" />
+<img width="1656" height="925" alt="Screenshot 2026-12-30 120818" src="https://github.com/user-attachments/assets/a5f05580-33ed-426a-a5dd-e620464aebd9" />
+
 
 
 
