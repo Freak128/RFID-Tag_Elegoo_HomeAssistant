@@ -1,4 +1,4 @@
-/* Elegoo RFID – Tag-Generator für Canvas / Centauri Carbon 2 (v2.3) */
+/* Elegoo RFID – Tag-Generator für Canvas / Centauri Carbon 2 (v2.7-public) */
 (() => {
 if (customElements.get('elegoo-rfid-card')) return;
 // Variantencode (Seite 19): [Material, Name, min °C, max °C, 1 = fehlt in der ELEGOO-Liste des Druckers]. Quelle: CC2-Firmware 02.01.01.07
@@ -83,21 +83,21 @@ ha-card,.card{display:block;background:#1d2026;border:1px solid #2e333c;border-r
 label,.lab{display:block;font-size:12px;color:#a3aab5;margin-bottom:5px}
 select,input:not([type=color]){box-sizing:border-box;width:100%;height:44px;padding:0 10px;background:#121418;border:1px solid #3a3f48;border-radius:8px;color:#e6e3dd;font:inherit;font-size:16px}
 input[type=color]{width:100%;height:44px;padding:3px;box-sizing:border-box;background:#121418;border:1px solid #3a3f48;border-radius:8px;cursor:pointer}
-:focus-visible{outline:2px solid #ff6b1a;outline-offset:2px}
+:focus-visible{outline:2px solid var(--acc,#ff6b1a);outline-offset:2px}
 .seg{display:grid;grid-template-columns:1fr 1fr;margin-bottom:14px;border:1px solid #3a3f48;border-radius:8px;overflow:hidden}
 .seg button{height:44px;background:#121418;color:#cfd3da;border:0;font:inherit;cursor:pointer}
-.seg button[aria-pressed=true]{background:#ff6b1a;color:#121418;font-weight:700}
+.seg button[aria-pressed=true]{background:var(--acc,#ff6b1a);color:var(--on-acc,#121418);font-weight:700}
 .seg button:focus-visible{outline-offset:-3px;outline-color:#e6e3dd}
 .f{margin-bottom:14px}
 .sw{display:grid;grid-template-columns:repeat(var(--n,5),minmax(52px,1fr));gap:5px;margin:0 -3px 6px;padding:3px;overflow-x:auto}
 .sw button{display:flex;flex-direction:column;align-items:center;gap:5px;min-height:80px;padding:9px 0;text-align:center;background:#121418;border:1px solid #3a3f48;border-radius:8px;color:#e6e3dd;font:12px/1.2 Roboto,'Helvetica Neue',Arial,sans-serif;cursor:pointer}
 .sw span{max-width:100%;hyphens:auto;overflow-wrap:anywhere}
 .sw i{flex:none;width:36px;height:36px;border-radius:50%;border:1px solid #6c737e;box-sizing:border-box}
-#more{margin-bottom:8px}#more[hidden]{display:none}#more.on{border-color:#ff6b1a;box-shadow:0 0 0 1px #ff6b1a}
-.sw button[aria-pressed=true]{border-color:#ff6b1a;box-shadow:0 0 0 1px #ff6b1a}
+#more{margin-bottom:8px}#more[hidden]{display:none}#more.on{border-color:var(--acc,#ff6b1a);box-shadow:0 0 0 1px var(--acc,#ff6b1a)}
+.sw button[aria-pressed=true]{border-color:var(--acc,#ff6b1a);box-shadow:0 0 0 1px var(--acc,#ff6b1a)}
 .hint{font-size:12px;line-height:1.5;color:#a3aab5;margin:0}.f .hint,#cnote{margin:6px 0 14px}.hint:empty{display:none}
 textarea{box-sizing:border-box;width:100%;height:148px;resize:vertical;background:#0e1013;border:1px solid #3a3f48;border-radius:8px;color:#e6e3dd;font:inherit;font-size:13px;line-height:1.5;padding:10px;word-break:break-all}
-.copy{width:100%;height:48px;margin:10px 0 14px;background:#ff6b1a;color:#121418;border:0;border-radius:8px;font:inherit;font-weight:700;cursor:pointer}
+.copy{width:100%;height:48px;margin:10px 0 14px;background:var(--acc,#ff6b1a);color:var(--on-acc,#121418);border:0;border-radius:8px;font:inherit;font-weight:700;cursor:pointer}
 .copy:disabled{opacity:.4;cursor:default}
 .err{color:#ff7a7a;margin:0 0 10px;font-size:13px}.err:empty{display:none}
 ol{margin:0 0 12px;padding-left:20px;line-height:1.6;font-size:13px;color:#cfd3da}
@@ -106,7 +106,8 @@ table{width:100%;border-collapse:collapse;font-size:12px;margin-top:8px}td{paddi
 summary{cursor:pointer;color:#cfd3da;font-size:13px;padding:6px 0}`;
 
 class ElegooRfidCard extends HTMLElement {
-  setConfig() {
+  setConfig(config) {
+    this.config = config || {};
     if (this.shadowRoot) return;
     this.s = { brand: 'elegoo', line: 0, code: 0, name: 'Schwarz', color: '#000000', min: '190', max: '230', dia: 175, weight: '1000' };
     try {
@@ -141,7 +142,16 @@ class ElegooRfidCard extends HTMLElement {
     $('copy').onclick = () => this.copy();
     this.fill();
   }
-  set hass(_) { /* braucht keine Entitäten */ }
+// Akzentfarbe aus dem Helfer des Drucker-Dashboards, Format "Name #rrggbb"
+  set hass(hass) {
+    const st = hass.states[(this.config && this.config.accent_entity) || 'input_select.p3d_farbschema'];
+    const m = st && st.state.match(/#[0-9a-f]{6}/i), acc = m ? m[0] : '#ff6b1a';
+    if (acc === this.acc) return;
+    this.acc = acc;
+    const [r, g, b] = [1, 3, 5].map((n) => { const v = parseInt(acc.substr(n, 2), 16) / 255; return v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; });
+    this.style.setProperty('--acc', acc);
+    this.style.setProperty('--on-acc', 0.2126 * r + 0.7152 * g + 0.0722 * b > 0.18 ? '#121418' : '#ffffff');
+  }
   // [[Wert, Name, Material], ...] für den gewählten Hersteller
   items() {
     return this.s.brand === 'elegoo' ? LINES.map((x, i) => [i, x[0], V[x[1]][0]]) : Object.entries(V).map(([c, x]) => [c, x[1] + (x[4] ? ' *' : ''), x[0]]);
@@ -169,12 +179,12 @@ class ElegooRfidCard extends HTMLElement {
     this.colors = parse(l[2]);
     const label = (c) => c.name + (c.est ? ' ≈' : '');
     const all = this.colors.map((c, i) => i), pos = (i) => TOP.indexOf(this.colors[i].name);
-    let base = all.filter((i) => pos(i) >= 0).sort((a, b) => pos(a) - pos(b));
+    let base = all.filter((i) => pos(i) >= 0).sort((a, b) => pos(a) - pos(b)).slice(0, 16);
     // Filamente ganz ohne Grundfarbe (z. B. PLA Wood): alle Farben als breitere Felder
     const wide = !base.length;
     if (wide) base = all;
     // höchstens zwei Reihen; auf schmalen Bildschirmen seitlich wischbar
-    $('sw').style.setProperty('--n', wide ? 3 : Math.max(5, Math.ceil(base.length / 2)));
+    $('sw').style.setProperty('--n', Math.max(wide ? 3 : 5, Math.ceil(base.length / 2)));
     const rest = all.filter((i) => !base.includes(i));
     $('sw').innerHTML = base.map((i) => { const c = this.colors[i], n = c.hex.length; return `<button type="button" data-i="${i}"><i style="background:${n > 1 ? `linear-gradient(90deg,${c.hex.map((x, k) => `${x} ${k * 100 / n}% ${(k + 1) * 100 / n}%`).join(',')})` : c.hex[0]}"></i><span>${label(c)}</span></button>`; }).join('');
     $('sw').scrollLeft = 0;
