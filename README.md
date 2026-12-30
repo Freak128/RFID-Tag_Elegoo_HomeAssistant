@@ -37,7 +37,7 @@ If you added the card by hand before, delete the old resource afterwards.
 
 <ins> ***Manuell importieren*** </ins>
 
-elegoo-rfid-card.js nach /config/www/ kopieren, z. B. mit dem File Editor oder über Samba. Gab es den Ordner www vorher nicht, Home Assistant danach neu starten.
+dist/elegoo-rfid-card.js nach /config/www/ kopieren, z. B. mit dem File Editor oder über Samba. Gab es den Ordner www vorher nicht, Home Assistant danach neu starten.
 Einstellungen → Dashboards → Drei-Punkte-Menü → Ressourcen → Ressource hinzufügen
 URL: /local/elegoo-rfid-card.js?v=1
 Typ: JavaScript-Modul
@@ -63,7 +63,7 @@ Schritte:
 
 <ins> ***Import*** </ins>
 
-Copy `elegoo-rfid-card.js` to `/config/www/` (e.g., using the File Editor or via Samba). If the `www` folder did not exist previously, restart Home Assistant.
+Copy `dist/elegoo-rfid-card.js` to `/config/www/` (e.g., using the File Editor or via Samba). If the `www` folder did not exist previously, restart Home Assistant.
 Settings → Dashboards → Three-dot menu → Resources → Add resource
 URL: `/local/elegoo-rfid-card.js?v=1`
 Type: JavaScript Module
